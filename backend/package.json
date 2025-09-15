@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "db:setup": "psql \"$DATABASE_URL\" -f db/schema.sql && psql \"$DATABASE_URL\" -f db/seed.sql",
+
+    "db:create": "dotenv -e .env -- psql -U postgres -h localhost -p 5432 -d postgres -c \"CREATE DATABASE biblioteca\"",
+    "db:setup":  "dotenv -e .env -- psql -U postgres -h localhost -p 5432 -d biblioteca -f db\\schema.sql && dotenv -e .env -- psql -U postgres -h localhost -p 5432 -d biblioteca -f db\\seed.sql",
+    
     "test": "npx vitest run --pool=threads --maxWorkers=1 ",
     "coverage": "npx vitest run --pool=threads --maxWorkers=1 --coverage"
   },
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^3.2.4",
+    "dotenv-cli": "^10.0.0",
     "nodemon": "^3.1.10",
     "supertest": "^7.1.4",
     "vitest": "^3.2.4"
